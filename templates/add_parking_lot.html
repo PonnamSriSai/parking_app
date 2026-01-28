@@ -1,0 +1,83 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : Add/Edit parking lot form page for VEPASY admin
+-->
+
+{% extends "admin_dashboard.html" %}
+
+{% block pbody %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    {% if lot %}
+                        <i class="bi bi-pencil-square"></i> Edit Parking Lot
+                    {% else %}
+                        <i class="bi bi-plus-square"></i> Add New Parking Lot
+                    {% endif %}
+                </h4>
+                {% if lot %}<small>{{ lot.name }} ({{ lot.lot_id }})</small>{% endif %}
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Lot Name -->
+                    <div class="mb-3">
+                        {{ form.lot_name.label(class="form-label") }}
+                        {{ form.lot_name(class="form-control", placeholder="Parking lot name") }}
+                    </div>
+                    
+                    <!-- Max Spots and Price Row -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.max_spots.label(class="form-label") }}
+                                {{ form.max_spots(class="form-control", type="number", min="1") }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.price.label(class="form-label") }}
+                                {{ form.price(class="form-control", type="number", min="0") }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Prime Location -->
+                    <div class="mb-3">
+                        {{ form.prime_location.label(class="form-label") }}
+                        {{ form.prime_location(class="form-control", placeholder="Main city or location") }}
+                    </div>
+                    
+                    <!-- Pin Code -->
+                    <div class="mb-3">
+                        {{ form.pin_code.label(class="form-label") }}
+                        {{ form.pin_code(class="form-control", type="number", placeholder="6-digit PIN code") }}
+                    </div>
+                    
+                    <!-- Address -->
+                    <div class="mb-3">
+                        {{ form.address.label(class="form-label") }}
+                        {{ form.address(class="form-control", rows="3", placeholder="Full address") }}
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <div class="ms-auto">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

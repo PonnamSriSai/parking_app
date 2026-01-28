@@ -1,0 +1,88 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : User registration page template for VEPASY
+-->
+
+{% extends "base.html" %}
+
+{% block pbody %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg mt-5 mb-5">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h1 class="h3">
+                        <i class="bi bi-person-plus"></i> User Registration
+                    </h1>
+                    <p class="text-muted">Create your VEPASY account</p>
+                </div>
+                
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <fieldset>
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            {{ form.full_name.label(class="form-label") }}
+                            {{ form.full_name(class="form-control", id="full_name", placeholder="Your full name") }}
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control", id="email", placeholder="name@example.com") }}
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="mb-3">
+                            {{ form.password.label(class="form-label") }}
+                            {{ form.password(class="form-control", id="password", placeholder="At least 8 characters") }}
+                        </div>
+                        
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            {{ form.confirm_password.label(class="form-label") }}
+                            {{ form.confirm_password(class="form-control", id="confirm_password", placeholder="Confirm your password") }}
+                        </div>
+                        
+                        <!-- Vehicle Number -->
+                        <div class="mb-3">
+                            {{ form.vehicle_number.label(class="form-label") }}
+                            {{ form.vehicle_number(class="form-control", id="vehicle_number", placeholder="e.g., AP09AB1234") }}
+                        </div>
+                        
+                        <!-- Pin Code -->
+                        <div class="mb-3">
+                            {{ form.pin_code.label(class="form-label") }}
+                            {{ form.pin_code(class="form-control", id="pin_code", placeholder="6-digit PIN code") }}
+                        </div>
+                        
+                        <!-- Address -->
+                        <div class="mb-3">
+                            {{ form.address.label(class="form-label") }}
+                            {{ form.address(class="form-control", id="address", placeholder="Your address...", rows="3") }}
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                        </div>
+                    </fieldset>
+                </form>
+                
+                <hr class="my-4">
+                <div class="text-center">
+                    <p class="mb-0">Already have an account? 
+                        <a href="{{ url_for('user_login') }}" class="text-decoration-none">Login here</a>
+                    </p>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm mt-3">
+                        <i class="bi bi-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

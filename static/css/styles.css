@@ -1,0 +1,228 @@
+/*
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : Custom CSS styles for VEPASY (Vehicle Parking System)
+*/
+
+/* Chart Container */
+.chart-container {
+    max-width: 500px;
+    margin: auto;
+}
+
+/* Parking Spot Indicators */
+.spot-indicator {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.spot-indicator:hover {
+    transform: scale(1.1);
+}
+
+/* Parking Lot Card */
+.lot-card {
+    transition: box-shadow 0.3s;
+}
+
+.lot-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Floating Action Button Container */
+.bottom-right-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Disabled Links */
+.disabled-link {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Form Enhancements */
+.form-floating label {
+    color: #6c757d;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #20c997;
+    box-shadow: 0 0 0 0.25rem rgba(32, 201, 151, 0.25);
+}
+
+.btn-success:focus {
+    border-color: #20c997;
+    box-shadow: 0 0 0 0.25rem rgba(32, 201, 151, 0.25);
+}
+
+/* Card Enhancements */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Table Enhancements */
+.table-dark {
+    background-color: #212529;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Alert Enhancements */
+.alert {
+    border: none;
+    border-radius: 0;
+}
+
+/* Navbar Enhancement */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Footer Enhancement */
+footer {
+    border-top: 1px solid #e9ecef;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .lot-container {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .bottom-right-container, footer {
+        display: none;
+    }
+    
+    .card {
+        break-inside: avoid;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0,0,0,0.1);
+    border-radius: 50%;
+    border-top-color: #20c997;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Empty State Icon */
+.empty-state-icon {
+    font-size: 4rem;
+    opacity: 0.5;
+}
+
+/* Badge Enhancements */
+.badge {
+    font-weight: 500;
+    padding: 0.5em 0.75em;
+}
+
+/* Progress Bar Enhancement */
+.progress {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+/* Modal Enhancement */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Dropdown Enhancement */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+}
+
+/* Button Enhancement */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+}
+
+/* Input Enhancement */
+.form-control, .form-select {
+    border-radius: 6px;
+}
+
+/* Link Enhancement */
+a {
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #20c997;
+}
+
+/* Focus Visible for Accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid #20c997;
+    outline-offset: 2px;
+}
+
+/* Table Responsive Container */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #20c997;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1aa179;
+}
+

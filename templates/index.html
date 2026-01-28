@@ -1,0 +1,119 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : Home page template displaying available parking lots for VEPASY
+-->
+
+{% extends "base.html" %}
+
+{% block pnav %}
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="{{ url_for('signup') }}">
+            <i class="bi bi-person-plus"></i> Signup
+        </a>
+    </li>
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" id="loginMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Login
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="loginMenuLink">
+            <li><a class="dropdown-item" href="{{ url_for('user_login') }}">User Login</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('admin_login') }}">Admin Login</a></li>
+        </ul>
+    </li>
+</ul>
+{% endblock %}
+
+{% block pbody %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Available Parking Lots</h2>
+    
+    {% if lots %}
+    <!-- Search Filter -->
+    <div class="row mb-4">
+        <div class="col-md-6 mx-auto">
+            <div class="input-group">
+                <input type="text" id="filterLotsInput" class="form-control" onkeyup="filterTable('lotsTable', 'filterLotsInput')" placeholder="Search by name, location, or pincode...">
+                <button type="button" class="btn btn-primary" onclick="filterTable('lotsTable', 'filterLotsInput')">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Parking Lots Table -->
+    <div class="table-responsive">
+        <table class="table table-dark table-hover table-striped text-center align-middle" id="lotsTable">
+            <thead>
+                <tr>
+                    <th>Lot Name</th>
+                    <th>Location</th>
+                    <th>Pincode</th>
+                    <th>Price/Hour</th>
+                    <th>Available</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lot in lots %}
+                <tr>
+                    <td class="fw-bold">{{ lot.name }}</td>
+                    <td>{{ lot.prime_location }}</td>
+                    <td>{{ lot.pin_code }}</td>
+                    <td><span class="badge bg-success">₹{{ lot.price_per_hour }}</span></td>
+                    <td>
+                        {% set available = lot.max_spots - lot.occupancy_data %}
+                        {% if available > 0 %}
+                            <span class="badge bg-info">{{ available }} spots</span>
+                        {% else %}
+                            <span class="badge bg-danger">Full</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if available > 0 %}
+                            <a href="{{ url_for('user_book', lot_id=lot.id) }}" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-calendar-check"></i> Book Now
+                            </a>
+                        {% else %}
+                            <button class="btn btn-sm btn-outline-danger" disabled title="No spots available">
+                                <i class="bi bi-x-circle"></i> Closed
+                            </button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-5">
+        <i class="bi bi-p-square display-1 text-muted"></i>
+        <p class="lead text-muted mt-3">No parking lots are currently available.</p>
+        <p class="text-muted">Please check back later or contact the administrator.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- JavaScript for Filtering -->
+<script>
+    function filterTable(tableId, inputId) {
+        const filterQuery = document.getElementById(inputId).value.toLowerCase();
+        const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+        
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const rowText = Array.from(cells).map(cell => cell.textContent.toLowerCase()).join(' ');
+            
+            if (rowText.includes(filterQuery)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}
+

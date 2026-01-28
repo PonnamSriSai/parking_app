@@ -1,0 +1,96 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : User release/checkout page template for VEPASY
+-->
+
+{% extends "user_dashboard.html" %}
+
+{% block pbody %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-left"></i> Release Parking Spot</h4>
+                <small>{{ booking.booking_id }}</small>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Booking Details -->
+                    <div class="alert alert-secondary mb-4">
+                        <h6 class="alert-heading">Booking Information</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">Parking Lot:</small>
+                                <div class="fw-bold">{{ booking.parking_spot.parking_lot.name }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Location:</small>
+                                <div>{{ booking.parking_spot.parking_lot.prime_location }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">Spot ID:</small>
+                                <div>{{ booking.parking_spot.spot_id }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Vehicle:</small>
+                                <div><code>{{ booking.vehicle_no }}</code></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">Check In:</small>
+                                <div>{{ booking.boarding_time.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Price/Hour:</small>
+                                <div class="fw-bold">₹{{ booking.parking_spot.parking_lot.price_per_hour }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Leaving Time -->
+                    <div class="mb-3">
+                        {{ form.leaving_time.label(class="form-label") }}
+                        {{ form.leaving_time(class="form-control") }}
+                    </div>
+                    
+                    <!-- Hours and Price (Read-only) -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.total_hours.label(class="form-label") }}
+                                {{ form.total_hours(class="form-control bg-light", readonly=true) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.total_price.label(class="form-label") }}
+                                {{ form.total_price(class="form-control bg-success text-white fw-bold", readonly=true) }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <div class="ms-auto">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

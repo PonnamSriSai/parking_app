@@ -1,0 +1,159 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : Admin summary statistics page with charts for VEPASY
+-->
+
+{% extends "admin_dashboard.html" %}
+
+{% block phead %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block pbody %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center"><i class="bi bi-bar-chart-line"></i> Parking System Overview</h2>
+    
+    <div class="row g-4">
+        <!-- Overall Occupancy -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-pie-chart"></i> Overall Spot Status</h5>
+                    <div class="chart-container">
+                        <canvas id="spotStatusChart"></canvas>
+                    </div>
+                    <div class="text-center mt-3">
+                        <span class="badge bg-danger me-2">Occupied: {{ total_occupied }}</span>
+                        <span class="badge bg-success">Available: {{ total_available }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Revenue Chart -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-currency-rupee"></i> Revenue by Lot</h5>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Per Lot Occupancy -->
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-bar-chart"></i> Lot Occupancy Comparison</h5>
+                    <div class="chart-container">
+                        <canvas id="lotOccupancyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Configuration -->
+<script>
+    var occupancyLabels = {{ occupancy_data.labels | tojson }};
+    var occupancyData = {{ occupancy_data.occupied | tojson }};
+    var availableData = {{ occupancy_data.available | tojson }};
+    var revenueLabels = {{ revenue_data.labels | tojson }};
+    var revenueValues = {{ revenue_data.revenue | tojson }};
+    
+    // Spot Status Pie Chart
+    new Chart(document.getElementById('spotStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Occupied', 'Available'],
+            datasets: [{
+                data: [{{ total_occupied }}, {{ total_available }}],
+                backgroundColor: ['#dc3545', '#198754'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+    
+    // Revenue Pie Chart
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'pie',
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                data: revenueValues,
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6610f2', '#20c997']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ₹' + context.parsed;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Lot Occupancy Bar Chart
+    new Chart(document.getElementById('lotOccupancyChart'), {
+        type: 'bar',
+        data: {
+            labels: occupancyLabels,
+            datasets: [
+                {
+                    label: 'Occupied',
+                    data: occupancyData,
+                    backgroundColor: '#dc3545'
+                },
+                {
+                    label: 'Available',
+                    data: availableData,
+                    backgroundColor: '#198754'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                x: {
+                    stacked: true
+                },
+                y: {
+                    stacked: true,
+                    beginAtZero: true
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+

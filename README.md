@@ -62,6 +62,7 @@ The system tracks parking duration and pricing and provides **visual summaries**
 ---
 
 ## 🗂️ Project Structure
+```
 .
 ├── app.py
 ├── controllers/
@@ -95,7 +96,7 @@ The system tracks parking duration and pricing and provides **visual summaries**
 ├── db_schema.py
 ├── requirements.txt
 └── README.md
-
+```
 
 ---
 

@@ -1,0 +1,190 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : User summary statistics page with charts for VEPASY
+-->
+
+{% extends "user_dashboard.html" %}
+
+{% block phead %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+{% endblock %}
+
+{% block pbody %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center"><i class="bi bi-bar-chart-line"></i> Your Parking Statistics</h2>
+    
+    {% if booking_dates and booking_dates|length > 0 %}
+    <div class="row g-4">
+        <!-- Duration Chart -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-clock-history"></i> Parking Duration Over Time</h5>
+                    <div class="chart-container">
+                        <canvas id="durationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cost Chart -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-currency-rupee"></i> Parking Cost Over Time</h5>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cost by Lot -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-pie-chart"></i> Cost Distribution by Lot</h5>
+                    <div class="chart-container">
+                        <canvas id="lotCostChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bookings by Lot -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-bar-chart"></i> Bookings per Lot</h5>
+                    <div class="chart-container">
+                        <canvas id="lotCountChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-graph-up empty-state-icon"></i>
+        <p class="lead text-muted mt-3">No statistics available yet.</p>
+        <p class="text-muted">Complete some bookings to see your parking statistics.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Chart Configuration -->
+<script>
+    var bookingDates = {{ booking_dates | tojson }};
+    var parkingDurations = {{ parking_durations | tojson }};
+    var parkingCosts = {{ parking_costs | tojson }};
+    var lotCostLabels = {{ lot_cost_map.keys() | list | tojson }};
+    var lotCostData = {{ lot_cost_map.values() | list | tojson }};
+    var lotCountLabels = {{ lot_count_map.keys() | list | tojson }};
+    var lotCountData = {{ lot_count_map.values() | list | tojson }};
+    
+    // Common chart options
+    var commonOptions = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    };
+    
+    // Duration Chart
+    new Chart(document.getElementById('durationChart'), {
+        type: 'bar',
+        data: {
+            labels: bookingDates,
+            datasets: [{
+                label: 'Duration (hours)',
+                data: parkingDurations,
+                backgroundColor: '#0d6efd',
+                borderColor: '#0d6efd',
+                borderWidth: 1
+            }]
+        },
+        options: Object.assign({}, commonOptions, {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Hours'
+                    }
+                }
+            }
+        })
+    });
+    
+    // Cost Chart
+    new Chart(document.getElementById('costChart'), {
+        type: 'bar',
+        data: {
+            labels: bookingDates,
+            datasets: [{
+                label: 'Cost (₹)',
+                data: parkingCosts,
+                backgroundColor: '#fd7e14',
+                borderColor: '#fd7e14',
+                borderWidth: 1
+            }]
+        },
+        options: Object.assign({}, commonOptions, {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Rupees (₹)'
+                    }
+                }
+            }
+        })
+    });
+    
+    // Lot Cost Chart (Pie)
+    new Chart(document.getElementById('lotCostChart'), {
+        type: 'pie',
+        data: {
+            labels: lotCostLabels,
+            datasets: [{
+                data: lotCostData,
+                backgroundColor: ['#0d6efd', '#198754', '#dc3545', '#ffc107', '#6610f2']
+            }]
+        },
+        options: commonOptions
+    });
+    
+    // Lot Count Chart
+    new Chart(document.getElementById('lotCountChart'), {
+        type: 'bar',
+        data: {
+            labels: lotCountLabels,
+            datasets: [{
+                label: 'Number of Bookings',
+                data: lotCountData,
+                backgroundColor: '#20c997',
+                borderColor: '#20c997',
+                borderWidth: 1
+            }]
+        },
+        options: Object.assign({}, commonOptions, {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        })
+    });
+</script>
+{% endblock %}
+

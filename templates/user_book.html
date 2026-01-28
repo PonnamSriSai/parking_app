@@ -1,0 +1,75 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : User booking page template for VEPASY
+-->
+
+{% extends "user_dashboard.html" %}
+
+{% block pbody %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Book Parking Spot</h4>
+                <small>{{ lot.name }} @ {{ lot.prime_location }}</small>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Lot Information Display -->
+                    <div class="alert alert-info mb-4">
+                        <h6 class="alert-heading">Parking Lot Details</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <small class="text-muted">Lot ID:</small>
+                                <div class="fw-bold">{{ lot.lot_id }}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Spot ID:</small>
+                                <div class="fw-bold">{{ spot.spot_id }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-6">
+                                <small class="text-muted">Location:</small>
+                                <div>{{ lot.prime_location }}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Price:</small>
+                                <div class="fw-bold">₹{{ lot.price_per_hour }}/hour</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vehicle Number -->
+                    <div class="mb-3">
+                        {{ form.vehicle_number.label(class="form-label") }}
+                        {{ form.vehicle_number(class="form-control", placeholder="e.g., AP09AB1234") }}
+                    </div>
+                    
+                    <!-- Boarding Time (Read-only) -->
+                    <div class="mb-3">
+                        {{ form.boarding_time.label(class="form-label") }}
+                        {{ form.boarding_time(class="form-control", readonly=true) }}
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <div class="ms-auto">
+                            {{ form.submit(class="btn btn-success btn-lg") }}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

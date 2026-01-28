@@ -1,0 +1,103 @@
+<!--
+Name : PONNAM SRI SAI
+Created on : 2025
+Time : 12:00 PM
+Purpose : Admin users management page for VEPASY
+-->
+
+{% extends "admin_dashboard.html" %}
+
+{% block pbody %}
+<div class="container my-5">
+    <h2 class="mb-4"><i class="bi bi-people"></i> Registered Users</h2>
+    
+    {% if users %}
+    <!-- Search Filter -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" id="filterInput" class="form-control" onkeydown="filterUsers()" placeholder="Search by email, name, or pincode...">
+                <button type="button" class="btn btn-primary" onclick="filterUsers()">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Users Table -->
+    <div class="table-responsive">
+        <table class="table table-dark table-hover table-striped text-center align-middle" id="usersTable">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Address</th>
+                    <th>Pincode</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td class="fw-bold">{{ user.user_id }}</td>
+                    <td>{{ user.user_email }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td class="text-truncate" style="max-width: 150px;" title="{{ user.address }}">{{ user.address }}</td>
+                    <td>{{ user.pin_code }}</td>
+                    <td>
+                        {% if user.active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Blocked</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin_toggle_user', user_id=user.id) }}" 
+                           class="btn btn-sm {{ 'btn-outline-danger' if user.active else 'btn-outline-success' }}"
+                           onclick="return confirm('{{ 'Block' if user.active else 'Unblock' }} user {{ user.user_id }}?');">
+                            {% if user.active %}
+                                <i class="bi bi-slash-circle"></i> Block
+                            {% else %}
+                                <i class="bi bi-check-circle"></i> Unblock
+                            {% endif %}
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-5">
+        <i class="bi bi-people-fill empty-state-icon"></i>
+        <p class="lead text-muted mt-3">No users registered yet.</p>
+        <p class="text-muted">Users will appear here after they sign up.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- JavaScript for Filtering -->
+<script>
+    function filterUsers() {
+        var filterQuery = document.getElementById('filterInput').value.toLowerCase();
+        var rows = document.querySelectorAll('#usersTable tbody tr');
+        
+        rows.forEach(function(row) {
+            var cells = row.querySelectorAll('td');
+            var rowText = Array.from(cells).map(function(cell) {
+                return cell.textContent.toLowerCase();
+            }).join(' ');
+            
+            if (rowText.indexOf(filterQuery) > -1) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}
+
